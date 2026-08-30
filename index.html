@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Semilla — Tu huerto en casa, pase lo que pase con el clima</title>
+<meta name="description" content="Guía práctica para sembrar en casa, interior y exterior, como plan B frente al Fenómeno del Niño.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --kraft:#e8dcc2;
+    --kraft-dark:#d8c9a3;
+    --paper:#fbf6ea;
+    --ink:#2b2418;
+    --leaf:#3f6b32;
+    --leaf-dark:#2c4c23;
+    --clay:#b5541f;
+    --water:#2b6777;
+    --sun:#d9a441;
+    --line: rgba(43,36,24,0.25);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--kraft);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(43,36,24,0.06) 1px, transparent 0);
+    background-size:14px 14px;
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    margin:0 0 .4em 0;
+    letter-spacing:-0.01em;
+  }
+  .mono{ font-family:'Space Mono', monospace; }
+  a{ color: var(--leaf-dark); }
+  img{max-width:100%;}
+
+  /* ---------- layout helpers ---------- */
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 22px; }
+  section{ padding:64px 0; }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    color:var(--leaf-dark);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px; background:var(--leaf-dark);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--kraft);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px; max-width:1080px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.25rem;
+  }
+  .brand .stamp{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem; background:var(--sun);
+    transform:rotate(-8deg);
+  }
+  nav.links{ display:flex; gap:18px; flex-wrap:wrap; }
+  nav.links a{
+    font-family:'Space Mono', monospace; font-size:.78rem;
+    text-transform:uppercase; letter-spacing:.06em;
+    text-decoration:none; color:var(--ink);
+    border-bottom:2px solid transparent;
+    padding-bottom:2px;
+  }
+  nav.links a:hover{ border-color:var(--clay); }
+  @media (max-width:760px){ nav.links{ display:none; } }
+
+  /* ---------- hero ---------- */
+  .hero{ padding:70px 0 40px 0; }
+  .hero .tag{
+    display:inline-block; font-family:'Space Mono',monospace; font-size:.75rem;
+    background:var(--ink); color:var(--paper); padding:5px 10px; margin-bottom:18px;
+    transform:rotate(-1.5deg);
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5.5vw, 3.6rem);
+    max-width:16ch;
+  }
+  .hero p.lead{ max-width:56ch; font-size:1.08rem; }
+  .hero-actions{ display:flex; gap:14px; margin-top:26px; flex-wrap:wrap; }
+  .btn{
+    font-family:'Space Mono', monospace; font-size:.82rem; text-transform:uppercase;
+    letter-spacing:.05em; text-decoration:none;
+    padding:12px 20px; border:2px solid var(--ink); color:var(--ink);
+    display:inline-block; background:var(--paper);
+    box-shadow:4px 4px 0 var(--ink);
+    transition:transform .12s ease;
+  }
+  .btn:hover{ transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink); }
+  .btn.primary{ background:var(--leaf); color:var(--paper); border-color:var(--leaf-dark); box-shadow:4px 4px 0 var(--leaf-dark); }
+
+  .hero-strip{
+    margin-top:46px; display:grid; grid-template-columns:repeat(3,1fr); gap:1px;
+    background:var(--ink); border:1px solid var(--ink);
+  }
+  .hero-strip div{ background:var(--paper); padding:16px 18px; }
+  .hero-strip .num{ font-family:'Fraunces',serif; font-size:1.6rem; color:var(--clay); }
+  .hero-strip .lbl{ font-size:.82rem; }
+
+  /* ---------- why section ---------- */
+  .why{ background:var(--paper); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); }
+  .why-grid{ display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  @media (max-width:760px){ .why-grid{ grid-template-columns:1fr; } }
+  .why-grid ul{ padding-left:1.1em; }
+  .why-grid li{ margin-bottom:.5em; }
+
+  /* ---------- filter tabs ---------- */
+  .filterbar{ display:flex; gap:10px; margin:18px 0 30px 0; flex-wrap:wrap; }
+  .filterbtn{
+    font-family:'Space Mono',monospace; font-size:.75rem; text-transform:uppercase;
+    padding:8px 14px; border:1.5px solid var(--ink); background:transparent; cursor:pointer;
+    letter-spacing:.04em;
+  }
+  .filterbtn.active{ background:var(--ink); color:var(--paper); }
+
+  /* ---------- seed packet cards ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:22px; }
+  .packet{
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    position:relative;
+    padding:0;
+  }
+  .packet::before{
+    content:"";
+    position:absolute; inset:6px;
+    border:1px dashed var(--line);
+    pointer-events:none;
+  }
+  .packet-head{
+    padding:18px 18px 12px 18px; border-bottom:1px dashed var(--line);
+    display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+  }
+  .packet-head h3{ font-size:1.25rem; }
+  .packet-head .lat{ font-size:.75rem; font-style:italic; opacity:.65; margin-top:-6px; }
+  .badge{
+    font-family:'Space Mono',monospace; font-size:.65rem; text-transform:uppercase;
+    border:1.5px solid var(--ink); border-radius:50%;
+    width:52px; height:52px; flex:none;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    transform:rotate(6deg); line-height:1.1;
+  }
+  .badge.facil{ background:var(--leaf); color:var(--paper); }
+  .badge.media{ background:var(--sun); }
+  .stats{
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+    font-family:'Space Mono',monospace; font-size:.72rem;
+    border-bottom:1px dashed var(--line);
+  }
+  .stats div{ padding:9px 18px; border-right:1px dashed var(--line); border-bottom:1px dashed var(--line); }
+  .stats div:nth-child(2n){ border-right:none; }
+  .stats div:nth-last-child(-n+2){ border-bottom:none; }
+  .stats b{ display:block; font-family:'Space Grotesk',sans-serif; font-size:.9rem; margin-top:2px; }
+
+  details{ padding:14px 18px 18px 18px; }
+  summary{
+    cursor:pointer; font-family:'Space Mono',monospace; font-size:.78rem;
+    text-transform:uppercase; letter-spacing:.04em; color:var(--leaf-dark);
+    list-style:none;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{ content:" + ver guía paso a paso"; }
+  details[open] summary::after{ content:" − ocultar guía"; }
+  details[open] summary{ margin-bottom:12px; }
+
+  .steps{ counter-reset:step; padding:0; margin:0; list-style:none; }
+  .steps li{
+    counter-increment:step;
+    position:relative; padding-left:34px; margin-bottom:12px; font-size:.94rem;
+  }
+  .steps li::before{
+    content:counter(step);
+    position:absolute; left:0; top:0;
+    width:22px; height:22px; border-radius:50%;
+    background:var(--ink); color:var(--paper);
+    font-family:'Space Mono',monospace; font-size:.72rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tip{
+    margin-top:14px; padding:10px 12px; background:var(--kraft);
+    border-left:3px solid var(--clay); font-size:.85rem;
+  }
+
+  /* ---------- calendar table ---------- */
+  .tablewrap{ overflow-x:auto; border:1.5px solid var(--ink); }
+  table{ border-collapse:collapse; width:100%; min-width:640px; background:var(--paper); }
+  th,td{ border:1px solid var(--line); padding:10px 12px; font-size:.85rem; text-align:left; }
+  th{ font-family:'Space Mono',monospace; text-transform:uppercase; font-size:.68rem; background:var(--kraft-dark); }
+  tr:nth-child(even) td{ background:rgba(0,0,0,0.02); }
+
+  /* ---------- kit section ---------- */
+  .kit{ background:var(--water); color:var(--paper); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); }
+  .kit h2{ color:var(--paper); }
+  .kit .eyebrow{ color:var(--sun); }
+  .kit .eyebrow::before{ background:var(--sun); }
+  .kitgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; margin-top:24px; }
+  .kitcard{
+    background:rgba(251,246,234,0.08); border:1.5px solid rgba(251,246,234,0.5);
+    padding:16px 18px;
+  }
+  .kitcard h4{ color:var(--sun); font-size:1.02rem; }
+  .kitcard p{ font-size:.88rem; margin:0; }
+
+  /* ---------- tracker ---------- */
+  .tracker{ background:var(--paper); border:1.5px solid var(--ink); padding:22px; }
+  .track-form{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .track-form input, .track-form select{
+    font-family:'Space Grotesk',sans-serif; padding:10px 12px; border:1.5px solid var(--ink);
+    background:var(--paper); font-size:.9rem;
+  }
+  .track-form input[type=text]{ flex:1; min-width:180px; }
+  #trackList{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px; }
+  #trackList li{
+    display:flex; align-items:center; gap:12px; padding:10px 12px;
+    border:1px solid var(--line); font-size:.9rem; flex-wrap:wrap;
+  }
+  #trackList li.done{ opacity:.55; text-decoration:line-through; }
+  #trackList button{
+    margin-left:auto; font-family:'Space Mono',monospace; font-size:.7rem;
+    border:1px solid var(--ink); background:transparent; cursor:pointer; padding:6px 10px;
+  }
+  .empty-msg{ font-size:.88rem; opacity:.7; font-style:italic; }
+
+  footer{ padding:34px 0; text-align:center; font-size:.78rem; opacity:.7; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><span class="stamp">🌱</span> Plan Semilla</div>
+    <nav class="links">
+      <a href="#porque">Por qué</a>
+      <a href="#interior">Interior</a>
+      <a href="#exterior">Exterior</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#kit">Kit anti-lluvias/sequía</a>
+      <a href="#mis-siembras">Mis siembras</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">plan B casero · sin patio grande · sin experiencia previa</span>
+    <h1>Si el clima decide por su cuenta, tu comida no tiene por qué depender de eso.</h1>
+    <p class="lead">El Fenómeno del Niño trae lluvias intensas en la costa, sequías en otras zonas y precios de verduras que suben de un día para otro. Esta guía te enseña a sembrar en tu casa —en macetas de ventana o en el patio— con instrucciones tan claras que puedes seguirlas sin saber nada de jardinería.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#interior">Empezar por interior (fácil)</a>
+      <a class="btn" href="#kit">Ver kit anti-Niño</a>
+    </div>
+    <div class="hero-strip">
+      <div><div class="num">17</div><div class="lbl">plantas con guía paso a paso</div></div>
+      <div><div class="num">0</div><div class="lbl">experiencia previa necesaria</div></div>
+      <div><div class="num">100%</div><div class="lbl">plan gratis, con materiales caseros</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="porque">
+  <div class="wrap">
+    <div class="eyebrow">Por qué ahora</div>
+    <h2>Dos escenarios, un mismo huerto</h2>
+    <div class="why-grid">
+      <div>
+        <h3 style="font-size:1.1rem">🌧️ Si llegan lluvias fuertes</h3>
+        <ul>
+          <li>Los cultivos de suelo (papa, zapallo, maíz) pueden pudrirse por exceso de agua o inundarse.</li>
+          <li>Las carreteras se cortan y el transporte de verduras se encarece.</li>
+          <li>La humedad favorece hongos: hay que vigilar hojas y raíces más seguido.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:1.1rem">☀️ Si llega sequía o calor extremo</h3>
+        <ul>
+          <li>Las plantas de hoja (lechuga, albahaca) se estresan y se "espigan" rápido.</li>
+          <li>El agua de riego pasa a ser el recurso más limitado.</li>
+          <li>Conviene priorizar plantas resistentes: camote, ají, hierbas aromáticas.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:26px; font-size:.92rem;">Por eso este plan combina <b>cultivos de interior</b> (independientes del clima exterior, en repisa o ventana) con <b>cultivos de exterior resistentes</b>, más un <b>kit de adaptación</b> para lluvia intensa o sequía. Así siempre tienes algo creciendo.</p>
+  </div>
+</section>
+
+<section id="interior">
+  <div class="wrap">
+    <div class="eyebrow">Cultivo de interior</div>
+    <h2>Lo que puedes sembrar en una ventana o repisa</h2>
+    <p style="max-width:60ch">No necesitas patio ni tierra de jardín. Con macetas, vasos reciclados o botellas cortadas, y 4-6 horas de luz (ventana orientada donde entre sol directo parte del día), esto ya funciona.</p>
+
+    <div class="grid" id="grid-interior"></div>
+  </div>
+</section>
+
+<section id="exterior" style="background:var(--kraft-dark); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);">
+  <div class="wrap">
+    <div class="eyebrow">Cultivo de exterior</div>
+    <h2>Patio, terraza o un pedazo de tierra</h2>
+    <p style="max-width:60ch">Necesitan más espacio y sol directo (mínimo 6 horas), pero rinden mucho más alimento por planta. Ideales para asegurar reservas si escasea la verdura en el mercado.</p>
+
+    <div class="grid" id="grid-exterior"></div>
+  </div>
+</section>
+
+<section id="calendario">
+  <div class="wrap">
+    <div class="eyebrow">Referencia rápida</div>
+    <h2>Calendario y tiempos de cada cultivo</h2>
+    <p style="max-width:60ch;margin-bottom:20px;">Usa esta tabla para planear qué sembrar primero según cuánto tardes en tener cosecha.</p>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Planta</th><th>Ubicación</th><th>Germina en</th><th>Cosecha en</th><th>Riego</th><th>Nivel</th></tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="kit" id="kit">
+  <div class="wrap">
+    <div class="eyebrow">Adaptación climática</div>
+    <h2>Kit anti-Niño: protege tu huerto de lluvia intensa o sequía</h2>
+    <p style="max-width:60ch;">Son ajustes prácticos, hechos con materiales caseros, para que tu siembra sobreviva a cualquiera de los dos extremos.</p>
+    <div class="kitgrid">
+      <div class="kitcard">
+        <h4>🌊 Camas elevadas</h4>
+        <p>Siembra en cajones, llantas viejas o baldes con hoyos, levantados del suelo con ladrillos. Si llueve fuerte, el agua no se estanca en la raíz.</p>
+      </div>
+      <div class="kitcard">
+        <h4>🕳️ Drenaje en cada maceta</h4>
+        <p>Todo recipiente debe tener agujeros en la base y una capa de piedras o cascotes antes de la tierra. Sin drenaje, la raíz se pudre en días.</p>
+      </div>
+      <div class="kitcard">
+        <h4>☔ Techo improvisado</h4>
+        <p>Arma un toldo con plástico transparente o una sombrilla vieja sobre 4 palos, inclinado, para cultivos sensibles cuando el pronóstico anuncia lluvia fuerte.</p>
+      </div>
+      <div class="kitcard">
+        <h4>🪣 Cosecha de lluvia</h4>
+        <p>Coloca baldes o bidones bajo canaletas o aleros. Esa agua guardada te sirve para regar en las semanas secas que suelen venir después.</p>
+      </div>
+      <div class="kitcard">
+        <h4>🍂 Mulch (cobertura de tierra)</h4>
+        <p>Cubre la tierra con hojas secas, cartón sin tinta o paja de 3-5 cm. Reduce la evaporación en sequía y evita que la lluvia fuerte erosione la tierra.</p>
+      </div>
+      <div class="kitcard">
+        <h4>🐌 Vigilancia de plagas</h4>
+        <p>Con más humedad aparecen babosas, hongos (moho blanco/gris) y pulgones. Revisa el envés de las hojas cada 2-3 días; retira hojas afectadas de inmediato.</p>
+      </div>
+      <div class="kitcard">
+        <h4>🧂 Sustituto de fertilizante</h4>
+        <p>Agua de cocción de verduras (fría, sin sal), cáscaras de huevo trituradas o compost casero de cáscaras de fruta reemplazan al fertilizante comprado.</p>
+      </div>
+      <div class="kitcard">
+        <h4>📦 Reubicación rápida</h4>
+        <p>Prioriza macetas (no todo en el suelo) para poder moverlas bajo techo si se anuncia granizo, lluvia extrema o sol abrasador de golpe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mis-siembras">
+  <div class="wrap">
+    <div class="eyebrow">Tu registro</div>
+    <h2>Mis siembras</h2>
+    <p style="max-width:60ch;margin-bottom:20px;">Anota lo que vas sembrando. Queda guardado en este navegador aunque cierres la página.</p>
+    <div class="tracker">
+      <div class="track-form">
+        <input type="text" id="plantName" placeholder="Ej: Albahaca en maceta de la cocina">
+        <input type="date" id="plantDate">
+        <button class="btn primary" id="addPlant" type="button" style="box-shadow:none;">Agregar</button>
+      </div>
+      <ul id="trackList"></ul>
+      <p class="empty-msg" id="emptyMsg">Todavía no registraste ninguna siembra. Agrega la primera arriba ↑</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Plan Semilla — hecho para sembrar con lo que hay en casa. Adapta las cantidades a tu espacio real.
+</footer>
+
+<script>
+/* ================= DATOS DE PLANTAS ================= */
+const interior = [
+  {
+    nombre:"Albahaca", lat:"Ocimum basilicum", nivel:"facil",
+    luz:"4-6 h sol directo", riego:"Cada 2 días", germina:"5-8 días", cosecha:"25-30 días",
+    contenedor:"Maceta 12 cm o vaso reciclado",
+    pasos:[
+      "Llena una maceta con hueco de drenaje con tierra suelta mezclada con un puñado de arena o cáscara de huevo molida.",
+      "Riega la tierra hasta que esté húmeda pero no encharcada.",
+      "Esparce las semillas en la superficie y cúbrelas con una capa muy fina de tierra (medio centímetro).",
+      "Cubre la maceta con film plástico o una bolsa transparente hasta que germine, para mantener la humedad.",
+      "Cuando salgan las primeras hojitas, retira el plástico y coloca la maceta donde reciba sol directo varias horas.",
+      "Corta solo las hojas de arriba (nunca el tallo central) cada vez que la planta tenga más de 6 hojas; así sigue creciendo."
+    ],
+    tip:"Si las hojas se ven oscuras y con manchas, hay exceso de agua. Deja secar la tierra 1-2 días antes de volver a regar."
+  },
+  {
+    nombre:"Cilantro", lat:"Coriandrum sativum", nivel:"facil",
+    luz:"3-5 h sol o luz indirecta fuerte", riego:"Cada 2 días", germina:"7-14 días", cosecha:"20-25 días",
+    contenedor:"Maceta ancha y poco profunda",
+    pasos:[
+      "Frota las semillas entre tus dedos antes de sembrar: rompe la cáscara y germina más rápido.",
+      "Siembra directamente en la maceta final (el cilantro no le gusta ser trasplantado); entierra a 1 cm de profundidad.",
+      "Riega en spray o con cuidado para no desenterrar las semillas.",
+      "Ubica en un lugar fresco: el calor fuerte lo hace florecer antes de tiempo.",
+      "Corta las hojas exteriores dejando el centro intacto para que siga produciendo."
+    ],
+    tip:"Siembra una tanda nueva cada 2 semanas para tener cilantro fresco todo el mes, ya que dura poco tiempo productivo."
+  },
+  {
+    nombre:"Perejil", lat:"Petroselinum crispum", nivel:"facil",
+    luz:"4 h sol o ventana luminosa", riego:"2-3 veces por semana", germina:"14-21 días", cosecha:"60-70 días",
+    contenedor:"Maceta mediana honda (raíz larga)",
+    pasos:[
+      "Remoja las semillas en agua tibia 24 horas antes de sembrar: tarda mucho en germinar y esto lo acelera.",
+      "Siembra a 1 cm de profundidad en tierra suelta y profunda.",
+      "Mantén la tierra húmeda de forma constante mientras germina (es lento, ten paciencia).",
+      "Una vez que tenga 4-5 hojas verdaderas, riega solo cuando la tierra de la superficie esté seca al tacto.",
+      "Cosecha cortando los tallos exteriores desde la base."
+    ],
+    tip:"Es de las hierbas más lentas para arrancar, pero después dura meses dando hojas. No te rindas en las primeras 2 semanas."
+  },
+  {
+    nombre:"Cebollín / cebolla china", lat:"Allium fistulosum", nivel:"facil",
+    luz:"Luz indirecta o sol parcial", riego:"Cada 2-3 días", germina:"Rebrota en 4-6 días", cosecha:"Continua",
+    contenedor:"Vaso con agua o maceta",
+    pasos:[
+      "Guarda la base blanca con raíces de una cebolla china que ya usaste en la cocina (no la tires).",
+      "Colócala en un vaso con 3 cm de agua, dejando las raíces sumergidas y la parte cortada hacia arriba.",
+      "Cambia el agua cada 2 días para que no se pudra.",
+      "En 4-6 días verás brotes verdes nuevos; cuando midan 10 cm, puedes cortarlos para cocinar.",
+      "Opcional: después de 1-2 semanas en agua, trasplanta la base a tierra para que dure más tiempo produciendo."
+    ],
+    tip:"Es el cultivo más rápido y más 'a prueba de errores' de toda la lista: ideal para empezar y ganar confianza."
+  },
+  {
+    nombre:"Ajo", lat:"Allium sativum", nivel:"facil",
+    luz:"Sol directo parcial (ventana soleada)", riego:"2 veces por semana", germina:"Brota en 7-10 días", cosecha:"90-120 días (bulbo) / continua (hojas)",
+    contenedor:"Maceta honda de al menos 15 cm",
+    pasos:[
+      "Separa un diente de ajo grande y sano de una cabeza (con cáscara).",
+      "Entiérralo con la punta hacia arriba, a 2-3 cm de profundidad, en tierra suelta.",
+      "Riega moderadamente; evita encharcar.",
+      "En 1-2 semanas saldrá un brote verde: puedes cortar esas hojas para usar como condimento sin sacrificar el bulbo.",
+      "Si quieres el bulbo completo, deja crecer 3-4 meses hasta que las hojas se pongan amarillas y se doblen."
+    ],
+    tip:"El ajo tolera bien la sequía leve, así que es buena opción si el agua escasea."
+  },
+  {
+    nombre:"Jengibre", lat:"Zingiber officinale", nivel:"media",
+    luz:"Luz indirecta, sin sol directo fuerte", riego:"Cada 2-3 días", germina:"14-21 días en brotar", cosecha:"4-6 meses",
+    contenedor:"Maceta ancha y poco profunda",
+    pasos:[
+      "Elige un trozo de raíz de jengibre del mercado que tenga 'ojos' o pequeños brotes visibles.",
+      "Déjalo al aire una noche para que la herida de corte cicatrice un poco.",
+      "Entiérralo horizontal, a 2-3 cm de profundidad, con los brotes hacia arriba.",
+      "Mantén la tierra húmeda pero nunca encharcada; el jengibre se pudre fácil con exceso de agua.",
+      "Cuando el follaje verde alcance 20-30 cm, ya puedes cosechar pequeñas porciones de raíz sin sacar toda la planta."
+    ],
+    tip:"Es lento comparado con las hierbas, pero casi no necesita atención: perfecto para 'plantar y olvidar' en un rincón con luz."
+  }
+];
+
+const exterior = [
+  {
+    nombre:"Tomate", lat:"Solanum lycopersicum", nivel:"media",
+    luz:"6-8 h sol directo", riego:"Diario en calor, cada 2 días normal", germina:"6-10 días", cosecha:"70-90 días",
+    contenedor:"Maceta grande (30+ cm) o suelo",
+    pasos:[
+      "Siembra 2-3 semillas a 1 cm de profundidad en una maceta pequeña o almácigo.",
+      "Cuando las plántulas tengan 4 hojas, trasplanta la más fuerte a un recipiente grande o al suelo definitivo.",
+      "Coloca un tutor (palo o caña) al momento de trasplantar para guiar el crecimiento.",
+      "Riega en la base de la planta, evitando mojar las hojas, para prevenir hongos.",
+      "Elimina los 'chupones' (brotes que salen entre el tallo principal y las ramas) para que la planta enfoque energía en los frutos.",
+      "Cosecha cuando el tomate tenga color parejo y ceda levemente al apretarlo."
+    ],
+    tip:"En temporada de lluvias fuertes, cúbrelo con un techo de plástico: el exceso de agua raja los frutos y favorece hongos."
+  },
+  {
+    nombre:"Ají / chile", lat:"Capsicum spp.", nivel:"media",
+    luz:"6+ h sol directo", riego:"Cada 2-3 días", germina:"10-15 días", cosecha:"80-100 días",
+    contenedor:"Maceta mediana-grande",
+    pasos:[
+      "Remoja las semillas en agua tibia 12 horas antes de sembrar para acelerar la germinación.",
+      "Siembra a 0.5 cm de profundidad en tierra suelta y cálida.",
+      "Mantén la humedad constante hasta que germine (le gusta el calor).",
+      "Trasplanta a su maceta final cuando tenga 4-5 hojas verdaderas.",
+      "Riega con moderación: el ají tolera bien la sequía leve, mejor que el exceso de agua.",
+      "Cosecha cuando el fruto llegue al color final (rojo, amarillo, según variedad) y esté firme."
+    ],
+    tip:"Es de las hortalizas más resistentes a la sequía de esta lista: ideal como 'seguro' si escasea el riego."
+  },
+  {
+    nombre:"Camote (batata)", lat:"Ipomoea batatas", nivel:"facil",
+    luz:"6+ h sol directo", riego:"Cada 3-4 días, tolera sequía", germina:"Brota en 1-2 semanas", cosecha:"90-120 días",
+    contenedor:"Cajón hondo o suelo con espacio para enredaderas",
+    pasos:[
+      "Corta un camote por la mitad y clava 3-4 palillos alrededor para sostenerlo sobre un vaso con agua, con la punta cortada hacia abajo.",
+      "En 1-2 semanas saldrán brotes (llamados 'esquejes') de la parte superior.",
+      "Cuando los brotes midan 10-15 cm, sepáralos con cuidado y plántalos directo en tierra suelta y profunda.",
+      "Riega bien la primera semana para que agarre raíz; después reduce el riego, ya que tolera bien la sequía.",
+      "Deja crecer las guías (ramas) libremente; cubren el suelo y eso ayuda a conservar humedad.",
+      "Cosecha a los 3-4 meses, cuando las hojas empiezan a amarillear, cavando con cuidado alrededor de la base."
+    ],
+    tip:"Es de los cultivos más seguros ante sequía: sobrevive semanas con poco riego. Muy recomendado como reserva de alimento."
+  },
+  {
+    nombre:"Frijol / poroto", lat:"Phaseolus vulgaris", nivel:"facil",
+    luz:"6+ h sol directo", riego:"Cada 2-3 días", germina:"5-8 días", cosecha:"60-90 días",
+    contenedor:"Maceta grande o suelo, con tutor",
+    pasos:[
+      "Remoja los frijoles secos en agua 8-12 horas antes de sembrar.",
+      "Entierra 2-3 semillas a 3 cm de profundidad por cada punto de siembra.",
+      "Cuando germinen, deja solo la plántula más fuerte de cada grupo.",
+      "Si es variedad trepadora, coloca una caña o malla para que se enrede; si es arbustiva, no necesita tutor.",
+      "Riega regularmente, sobre todo cuando empiecen a salir las flores (etapa más sensible a la falta de agua).",
+      "Cosecha las vainas cuando estén firmes y llenas, antes de que se sequen del todo si las quieres tiernas."
+    ],
+    tip:"El frijol 'fija' nitrógeno en la tierra: sembrarlo mejora el suelo para el siguiente cultivo que pongas en ese lugar."
+  },
+  {
+    nombre:"Zapallo / calabaza", lat:"Cucurbita spp.", nivel:"media",
+    luz:"6-8 h sol directo", riego:"Cada 2 días, abundante", germina:"7-10 días", cosecha:"90-110 días",
+    contenedor:"Suelo con bastante espacio (se extiende)",
+    pasos:[
+      "Siembra 2-3 semillas juntas a 2-3 cm de profundidad, formando pequeños montículos de tierra.",
+      "Deja 1 metro de espacio entre montículos: la planta se extiende mucho.",
+      "Cuando germinen, deja la plántula más vigorosa de cada montículo.",
+      "Riega en la base, con regularidad, evitando mojar las hojas para prevenir hongos (oídio).",
+      "Coloca paja o cartón bajo los frutos en desarrollo para que no toquen tierra húmeda y se pudran.",
+      "Cosecha cuando el tallo que conecta el fruto empieza a secarse y la cáscara está dura."
+    ],
+    tip:"Necesita espacio real de patio; si no lo tienes, prueba variedades 'enanas' o de maceta grande que se venden como semilla compacta."
+  },
+  {
+    nombre:"Maíz", lat:"Zea mays", nivel:"media",
+    luz:"6-8 h sol directo", riego:"Cada 2-3 días", germina:"6-10 días", cosecha:"80-100 días",
+    contenedor:"Suelo, sembrado en bloque (no en una sola fila)",
+    pasos:[
+      "Siembra las semillas a 2-3 cm de profundidad, separadas 25-30 cm entre sí.",
+      "Siembra siempre en bloque de varias filas cortas (no una fila larga): el maíz se poliniza con el viento y necesita plantas cerca.",
+      "Riega con regularidad, sobre todo cuando aparezca el 'penacho' (flor) en la punta.",
+      "Amontona un poco de tierra en la base del tallo cuando la planta mida 30 cm, para que no se caiga con el viento.",
+      "Cosecha cuando las barbas de la mazorca se vean secas y marrones y el grano esté firme al presionarlo."
+    ],
+    tip:"Si el terreno es chico, siembra en un bloque de al menos 3x3 plantas; una sola fila larga poliniza mal y da mazorcas vacías."
+  },
+  {
+    nombre:"Rabanito", lat:"Raphanus sativus", nivel:"facil",
+    luz:"4-6 h sol", riego:"Cada 2 días", germina:"3-6 días", cosecha:"25-30 días",
+    contenedor:"Maceta mediana o suelo suelto",
+    pasos:[
+      "Siembra directo donde va a crecer (no le gusta el trasplante), a 1 cm de profundidad.",
+      "Deja 3-4 cm entre semillas; si nacen muy juntas, aclara dejando solo una cada 4 cm.",
+      "Riega de forma constante: si le falta agua, el rabanito sale picante y leñoso.",
+      "Mantén la tierra suelta y sin piedras para que la raíz se forme redonda.",
+      "Cosecha apenas la parte superior de la raíz asome del suelo y mida 2-3 cm."
+    ],
+    tip:"Es de las hortalizas más rápidas que existen: perfecto para ver resultados en menos de un mes y motivarte a seguir."
+  },
+  {
+    nombre:"Zanahoria", lat:"Daucus carota", nivel:"media",
+    luz:"5-6 h sol", riego:"Cada 2-3 días", germina:"14-21 días", cosecha:"70-80 días",
+    contenedor:"Maceta honda (25+ cm) con tierra sin piedras",
+    pasos:[
+      "Usa tierra bien suelta, cernida y profunda; las piedras hacen que la raíz salga deforme.",
+      "Siembra las semillas superficialmente (0.5 cm) y en línea, separadas 2-3 cm.",
+      "Mantén la tierra húmeda de forma constante durante las 2-3 semanas que tarda en germinar (es lenta).",
+      "Cuando midan 5 cm, aclara dejando una planta cada 5 cm para que la raíz tenga espacio.",
+      "Cosecha tirando suavemente de la base de las hojas cuando el hombro de la raíz asome naranja en la superficie."
+    ],
+    tip:"Si la tierra se apelmaza con la lluvia, la raíz sale torcida. Usa maceta con buena tierra suelta si tu suelo es muy arcilloso."
+  },
+  {
+    nombre:"Papa", lat:"Solanum tuberosum", nivel:"facil",
+    luz:"6+ h sol", riego:"Cada 3-4 días", germina:"Brota en 2-3 semanas", cosecha:"90-110 días",
+    contenedor:"Costal, cajón alto o suelo",
+    pasos:[
+      "Usa papas que ya tengan brotes ('ojos'); si son grandes, córtalas en trozos con al menos 2 ojos cada uno y deja secar el corte 1 día.",
+      "Entierra los trozos a 10 cm de profundidad, con los brotes hacia arriba.",
+      "Cuando el tallo verde mida 15-20 cm, cubre la mitad con más tierra o paja (esto se llama 'aporque'); repite cada vez que vuelva a crecer 15 cm.",
+      "Riega con regularidad pero sin encharcar: exceso de agua pudre el tubérculo.",
+      "Cosecha cuando las plantas amarilleen y se sequen por completo, cavando con cuidado para no dañar las papas."
+    ],
+    tip:"El 'aporque' (ir tapando el tallo con tierra) es el paso que más aumenta la cantidad de papas por planta: no te lo saltes."
+  }
+];
+
+function nivelLabel(n){ return n==='facil' ? 'Fácil' : 'Media'; }
+
+function cardHTML(p){
+  return `
+  <div class="packet">
+    <div class="packet-head">
+      <div>
+        <h3>${p.nombre}</h3>
+        <div class="lat">${p.lat}</div>
+      </div>
+      <div class="badge ${p.nivel}">${nivelLabel(p.nivel)}</div>
+    </div>
+    <div class="stats">
+      <div>Luz<b>${p.luz}</b></div>
+      <div>Riego<b>${p.riego}</b></div>
+      <div>Germina<b>${p.germina}</b></div>
+      <div>Cosecha<b>${p.cosecha}</b></div>
+    </div>
+    <details>
+      <summary>${p.contenedor}</summary>
+      <ol class="steps">
+        ${p.pasos.map(s=>`<li>${s}</li>`).join('')}
+      </ol>
+      <div class="tip">💡 ${p.tip}</div>
+    </details>
+  </div>`;
+}
+
+document.getElementById('grid-interior').innerHTML = interior.map(cardHTML).join('');
+document.getElementById('grid-exterior').innerHTML = exterior.map(cardHTML).join('');
+
+const todas = [...interior.map(p=>({...p, ubic:'Interior'})), ...exterior.map(p=>({...p, ubic:'Exterior'}))];
+document.getElementById('calendarBody').innerHTML = todas.map(p=>`
+  <tr>
+    <td><b>${p.nombre}</b></td>
+    <td>${p.ubic}</td>
+    <td>${p.germina}</td>
+    <td>${p.cosecha}</td>
+    <td>${p.riego}</td>
+    <td>${nivelLabel(p.nivel)}</td>
+  </tr>
+`).join('');
+
+/* ================= TRACKER (localStorage) ================= */
+const KEY = 'plan-semilla-tracker';
+function loadTrack(){ try{ return JSON.parse(localStorage.getItem(KEY)) || []; }catch(e){ return []; } }
+function saveTrack(items){ localStorage.setItem(KEY, JSON.stringify(items)); }
+
+function renderTrack(){
+  const items = loadTrack();
+  const list = document.getElementById('trackList');
+  const empty = document.getElementById('emptyMsg');
+  list.innerHTML = '';
+  empty.style.display = items.length ? 'none' : 'block';
+  items.forEach((it, idx)=>{
+    const li = document.createElement('li');
+    if(it.done) li.classList.add('done');
+    const days = Math.max(0, Math.floor((Date.now() - new Date(it.date).getTime())/86400000));
+    li.innerHTML = `
+      <input type="checkbox" ${it.done?'checked':''} data-idx="${idx}" class="toggleDone">
+      <span><b>${it.name}</b> — sembrado el ${it.date} (${days} días atrás)</span>
+      <button data-idx="${idx}" class="removeItem">Eliminar</button>
+    `;
+    list.appendChild(li);
+  });
+  list.querySelectorAll('.toggleDone').forEach(cb=>{
+    cb.addEventListener('change', e=>{
+      const items = loadTrack();
+      items[e.target.dataset.idx].done = e.target.checked;
+      saveTrack(items); renderTrack();
+    });
+  });
+  list.querySelectorAll('.removeItem').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      const items = loadTrack();
+      items.splice(e.target.dataset.idx,1);
+      saveTrack(items); renderTrack();
+    });
+  });
+}
+
+document.getElementById('addPlant').addEventListener('click', ()=>{
+  const nameInput = document.getElementById('plantName');
+  const dateInput = document.getElementById('plantDate');
+  const name = nameInput.value.trim();
+  if(!name) return;
+  const date = dateInput.value || new Date().toISOString().slice(0,10);
+  const items = loadTrack();
+  items.push({name, date, done:false});
+  saveTrack(items);
+  nameInput.value=''; dateInput.value='';
+  renderTrack();
+});
+
+renderTrack();
+</script>
+</body>
+</html>
